@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richmond SPCA — Become a Pet Pal Monthly Donor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --spca-navy: #1a2744;
+    --spca-gold: #c8922a;
+    --spca-gold-light: #e8b84b;
+    --spca-cream: #fdf8f0;
+    --spca-warm-white: #fffcf7;
+    --spca-rust: #b85c2a;
+    --spca-sage: #5a7a5c;
+    --spca-text: #1e1a14;
+    --spca-muted: #6b6158;
+    --spca-border: rgba(200,146,42,0.2);
+    --section-pad: clamp(60px,8vw,120px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--spca-warm-white);
+    color: var(--spca-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(26,39,68,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    border-bottom: 1px solid rgba(200,146,42,0.3);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--spca-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  .logo-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--spca-gold-light);
+    margin-top: 2px;
+  }
+
+  .header-cta {
+    background: var(--spca-gold);
+    color: var(--spca-navy);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 10px 24px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .header-cta:hover {
+    background: var(--spca-gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=1800&q=80');
+    background-size: cover;
+    background-position: center 40%;
+    transform: scale(1.05);
+    animation: heroZoom 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.0); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(26,39,68,0.92) 0%,
+      rgba(26,39,68,0.78) 45%,
+      rgba(184,92,42,0.3) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    padding: 80px 60px 100px;
+    opacity: 0;
+    transform: translateY(32px);
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--spca-gold-light);
+    margin-bottom: 20px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 2px;
+    background: var(--spca-gold-light);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--spca-gold-light);
+  }
+
+  .hero-sub {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(1rem, 2vw, 1.22rem);
+    color: rgba(255,255,255,0.88);
+    line-height: 1.65;
+    margin-bottom: 40px;
+    max-width: 540px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 44px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    border-left: 2px solid var(--spca-gold);
+    padding-left: 16px;
+  }
+
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--spca-gold);
+    color: var(--spca-navy);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(200,146,42,0.4);
+  }
+
+  .btn-primary:hover {
+    background: var(--spca-gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,146,42,0.5);
+  }
+
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-secondary:hover {
+    border-color: #fff;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .vsl-placeholder {
+    position: relative;
+    margin-top: 24px;
+    background: rgba(255,255,255,0.08);
+    border: 1px dashed rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    max-width: 480px;
+  }
+
+  /* ─── PAIN POINTS ─── */
+  .pain-section {
+    background: var(--spca-navy);
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pain-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,146,42,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .pain-section .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--spca-gold-light);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .pain-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    max-width: 680px;
+    margin: 0 auto 16px;
+    line-height: 1.15;
+  }
+
+  .pain-section h2 em {
+    font-style: italic;
+    color: var(--spca-gold-light);
+  }
+
+  .pain-intro {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.72);
+    max-width: 580px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .pain-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 14px;
+    padding: 32px 28px;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .pain-card:hover {
+    border-color: rgba(200,146,42,0.5);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .pain-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .pain-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .pain-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.62);
+    line-height: 1.6;
+  }
+
+  /* ─── WHY US ─── */
+  .why-section {
+    background: var(--spca-cream);
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    position: relative;
+  }
+
+  .why-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-text .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--spca-rust);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .why-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--spca-navy);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .why-text p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    color: var(--spca-muted);
+    line-height: 1.75;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .why-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stat-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px;
+    border-left: 4px solid var(--spca-gold);
+    box-shadow: 0 2px 16px rgba(26,39,68,0.08);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .stat-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stat-box .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--spca-navy);
+    line-height: 1;
+  }
+
+  .stat-box .stat-label {
+    font-size: 0.8rem;
+    color: var(--spca-muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* ─── TESTIMONIAL ─── */
+  .testimonial-band {
+    background: var(--spca-navy);
+    padding: 60px clamp(24px, 6vw, 80px);
+    text-align: center;
+  }
+
+  .testimonial-band blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-style: italic;
+    font-weight: 700;
+    color: #fff;
+    max-width: 780px;
+    margin: 0 auto 20px;
+    line-height: 1.45;
+  }
+
+  .testimonial-band cite {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--spca-gold-light);
+    font-style: normal;
+  }
+
+  .stars {
+    color: var(--spca-gold-light);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  /* ─── 3 STEPS ─── */
+  .steps-section {
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    background: var(--spca-warm-white);
+    text-align: center;
+  }
+
+  .steps-section .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--spca-gold);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .steps-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--spca-navy);
+    margin-bottom: 12px;
+  }
+
+  .steps-section .section-intro {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.05rem;
+    color: var(--spca-muted);
+    max-width: 540px;
+    margin: 0 auto 56px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 980px;
+    margin: 0 auto 48px;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 46px;
+    left: calc(16.66% + 20px);
+    right: calc(16.66% + 20px);
+    height: 2px;
+    background: linear-gradient(to right, var(--spca-gold), var(--spca-gold));
+    opacity: 0.3;
+  }
+
+  .step-card {
+    padding: 36px 24px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .step-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .step-card:nth-child(2) { transition-delay: 0.15s; }
+  .step-card:nth-child(3) { transition-delay: 0.3s; }
+
+  .step-number {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--spca-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--spca-gold-light);
+    box-shadow: 0 4px 16px rgba(26,39,68,0.25);
+  }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--spca-navy);
+    margin-bottom: 10px;
+  }
+
+  .step-card p {
+    font-size: 0.9rem;
+    color: var(--spca-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── MONTHLY GIVING TIERS ─── */
+  .tiers-section {
+    background: linear-gradient(135deg, var(--spca-navy) 0%, #0f1a35 100%);
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tiers-section::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(200,146,42,0.12), transparent 70%);
+  }
+
+  .tiers-section .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--spca-gold-light);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .tiers-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .tiers-intro {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    margin: 0 auto 52px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 980px;
+    margin: 0 auto 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tier-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,146,42,0.25);
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: left;
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    cursor: default;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,146,42,0.6);
+    background: rgba(255,255,255,0.1);
+  }
+
+  .tier-card.featured {
+    border-color: var(--spca-gold);
+    background: rgba(200,146,42,0.12);
+    position: relative;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--spca-gold);
+    color: var(--spca-navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .tier-icon { font-size: 2.4rem; margin-bottom: 16px; }
+
+  .tier-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .tier-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--spca-gold-light);
+    margin-bottom: 4px;
+  }
+
+  .tier-price span { font-size: 0.9rem; color: rgba(255,255,255,0.5); }
+
+  .tier-tagline {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .tier-perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tier-perks li {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .tier-perks li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--spca-gold-light);
+    font-weight: 700;
+  }
+
+  /* ─── DONATION FORM SECTION ─── */
+  .donate-section {
+    background: var(--spca-cream);
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    text-align: center;
+  }
+
+  .donate-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--spca-navy);
+    margin-bottom: 14px;
+  }
+
+  .donate-section .sub {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    color: var(--spca-muted);
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .donate-amounts {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .amount-btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 2px solid var(--spca-navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--spca-navy);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .amount-btn:hover,
+  .amount-btn.active {
+    background: var(--spca-navy);
+    color: #fff;
+  }
+
+  .form-placeholder {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 520px;
+    margin: 0 auto;
+    box-shadow: 0 4px 32px rgba(26,39,68,0.1);
+    border: 1px solid var(--spca-border);
+  }
+
+  .form-placeholder p {
+    font-size: 0.85rem;
+    color: var(--spca-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .donate-main-btn {
+    display: inline-block;
+    background: var(--spca-gold);
+    color: var(--spca-navy);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 18px 52px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(200,146,42,0.35);
+    transition: all 0.25s;
+  }
+
+  .donate-main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,146,42,0.5);
+    background: var(--spca-gold-light);
+  }
+
+  .tax-note {
+    font-size: 0.77rem;
+    color: var(--spca-muted);
+    margin-top: 14px;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-section {
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    background: var(--spca-warm-white);
+  }
+
+  .faq-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--spca-navy);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    border: 1px solid rgba(26,39,68,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.2s;
+  }
+
+  .faq-item:hover { box-shadow: 0 2px 14px rgba(26,39,68,0.08); }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 22px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--spca-navy);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-q .toggle {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--spca-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: transform 0.25s, background 0.25s;
+  }
+
+  .faq-item.open .faq-q .toggle {
+    transform: rotate(45deg);
+    background: var(--spca-gold);
+  }
+
+  .faq-a {
+    display: none;
+    padding: 0 28px 22px;
+    font-size: 0.9rem;
+    color: var(--spca-muted);
+    line-height: 1.7;
+  }
+
+  .faq-item.open .faq-a { display: block; }
+
+  /* ─── EMAIL OPT-IN ─── */
+  .optin-section {
+    background: linear-gradient(135deg, #e8d5b0 0%, #f5e8cd 100%);
+    padding: var(--section-pad) clamp(24px, 6vw, 80px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .optin-section::before {
+    content: '🐾';
+    position: absolute;
+    font-size: 180px;
+    opacity: 0.05;
+    top: -20px;
+    right: -20px;
+    pointer-events: none;
+  }
+
+  .optin-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--spca-navy);
+    margin-bottom: 12px;
+  }
+
+  .optin-section p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    color: var(--spca-muted);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .optin-form {
+    display: flex;
+    max-width: 460px;
+    margin: 0 auto;
+    gap: 0;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,39,68,0.15);
+  }
+
+  .optin-form input {
+    flex: 1;
+    padding: 16px 24px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--spca-text);
+    outline: none;
+    background: #fff;
+  }
+
+  .optin-form button {
+    background: var(--spca-navy);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 16px 28px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .optin-form button:hover { background: var(--spca-gold); color: var(--spca-navy); }
+
+  .unsub-note {
+    font-size: 0.76rem;
+    color: var(--spca-muted);
+    margin-top: 12px;
+  }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: #0d1729;
+    padding: 56px clamp(24px, 6vw, 80px) 32px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo-text { color: #fff; font-size: 1.2rem; }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 300px;
+  }
+
+  .footer-col h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--spca-gold-light);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--spca-gold-light); }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom a {
+    color: var(--spca-gold-light);
+    text-decoration: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .site-header { padding: 0 20px; }
+    .hero-content { padding: 60px 24px 80px; }
+    .hero-stats { gap: 24px; }
+    .why-inner { grid-template-columns: 1fr; gap: 40px; }
+    .why-stats { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .steps-grid::before { display: none; }
+    .tiers-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .optin-form { flex-direction: column; border-radius: 14px; overflow: visible; }
+    .optin-form input { border-radius: 50px; margin-bottom: 8px; }
+    .optin-form button { border-radius: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="https://richmondspca.org" class="logo-wrap">
+    <div class="logo-icon">🐾</div>
+    <div class="logo-text">
+      Richmond SPCA
+      <span>Central Virginia's No-Kill Leader Since 1891</span>
+    </div>
+  </a>
+  <a href="https://richmondspca.org/how-you-can-help/donate/give-monthly/" class="header-cta">Give Monthly</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Join the Pet Pals Community</p>
+    <h1>Every month, <em>4,000+ animals</em> are counting on Richmond's no-kill promise.</h1>
+    <p class="hero-sub">Your monthly gift keeps that promise alive. For 24 years, Richmond SPCA has said yes to every treatable pet in need. You make that possible.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">4,421</div>
+        <div class="label">Pets Sheltered Last Year</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">24</div>
+        <div class="label">Years No-Kill</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">12,771</div>
+        <div class="label">Community Pets Served by Our Clinics</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="https://richmondspca.org/how-you-can-help/donate/give-monthly/" class="btn-primary">Become a Pet Pal</a>
+      <a href="#why-us" class="btn-secondary">See the Impact</a>
+    </div>
+
+    <div class="vsl-placeholder">
+      [VSL PLACEHOLDER — "Nugget's Lemonade Stand" video or a 60-second impact video goes here]
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain-section">
+  <p class="section-label">The Problem We Face Together</p>
+  <h2>Animals don't stop needing help<br><em>between fundraising seasons.</em></h2>
+  <p class="pain-intro">Every day in Virginia, dogs and cats arrive sick, injured, and scared. The shelters transferring them to Richmond SPCA don't have the resources to treat them. We do. But only with your consistent support.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <span class="pain-icon">🏥</span>
+      <h3>Most come in needing medical care</h3>
+      <p>More than two-thirds of the pets transferred to Richmond SPCA required medical treatment that wasn't available at the municipal shelters they came from.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">🗺️</span>
+      <h3>We partner with 50+ shelters statewide</h3>
+      <p>Pets at risk of euthanasia across Virginia are counting on Richmond SPCA to say yes. Without monthly donors, that pipeline stops.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">💸</span>
+      <h3>One-time gifts leave gaps</h3>
+      <p>Sheltering, treating, and rehoming animals is a year-round operation. Monthly giving creates the predictable income that lets us say yes 365 days a year.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">🐾</span>
+      <h3>Behavior issues lead to relinquishment</h3>
+      <p>The number one reason pets are surrendered to shelters is behavior. Richmond SPCA's free helpline and training programs keep pets in their homes, but they need funding to run.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why-us">
+  <div class="why-inner">
+    <div class="why-text">
+      <p class="section-label">Why Richmond SPCA</p>
+      <h2>The first organization in a major U.S. city to successfully go no-kill. And we've stayed that way for 24 years.</h2>
+      <p>Founded in 1891 by Nellie Palmer, Richmond SPCA pioneered the no-kill movement in 2002. Today, we're Central Virginia's largest animal welfare organization and a national leader in lifesaving, humane education, and low-cost veterinary care.</p>
+      <p>Your monthly gift directly powers all of it: the rescue operations, the Susan M. Markel Veterinary Hospital, Smoky's Spay and Neuter Clinic, the pet behavior helpline, the food pantry, and the foster and adoption programs that give every animal a second chance.</p>
+      <p>Richmond SPCA holds a 4-star rating on Charity Navigator, and its Form 990 is publicly available for full transparency.</p>
+    </div>
+    <div class="why-stats">
+      <div class="stat-box">
+        <div class="big-num">3,985</div>
+        <div class="stat-label">Adoptions completed in FY2024</div>
+      </div>
+      <div class="stat-box">
+        <div class="big-num">4,208</div>
+        <div class="stat-label">Sterilizations at Smoky's Clinic in FY2024</div>
+      </div>
+      <div class="stat-box">
+        <div class="big-num">9,000+</div>
+        <div class="stat-label">Pet patients seen at Markel Veterinary Hospital annually</div>
+      </div>
+      <div class="stat-box">
+        <div class="big-num">50+</div>
+        <div class="stat-label">Government shelter partnerships statewide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL BAND -->
+<section class="testimonial-band">
+  <div class="stars">★★★★★</div>
+  <blockquote>"The people here are always welcoming. They let you help with just about anything. The animals are wonderful and a joy to work with. Fast-paced, purposeful, and everything a shelter should be."</blockquote>
+  <cite>Richmond SPCA Volunteer, Indeed.com Review</cite>
+</section>
+
+<!-- 3 STEPS -->
+<section class="steps-section">
+  <p class="section-label">How It Works</p>
+  <h2>Three steps to becoming a Pet Pal</h2>
+  <p class="section-intro">Joining our monthly giving family takes less than two minutes. Your impact starts immediately.</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <h3>Choose Your Monthly Amount</h3>
+      <p>Pick the giving level that fits your life. $15, $50, or $100 per month all make a real, trackable difference for animals in our care.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <h3>Join the Pet Pals Community</h3>
+      <p>Your gift is set once and goes to work automatically every month. You'll receive stories, photos, and monthly updates so you see exactly what your dollars do.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <h3>Watch Your Impact Unfold</h3>
+      <p>Every month, a real dog or cat gets treated, trained, and placed in a forever home because you said yes. You'll hear about them. Some of them will have you in tears, in the best way.</p>
+    </div>
+  </div>
+
+  <a href="https://richmondspca.org/how-you-can-help/donate/give-monthly/" class="btn-primary">Start My Monthly Gift</a>
+</section>
+
+<!-- TIERS -->
+<section class="tiers-section">
+  <p class="section-label">Pet Pals Monthly Giving Community</p>
+  <h2>Every tier. Every animal. Every day.</h2>
+  <p class="tiers-intro">Richmond SPCA's existing "Pet Pals" program is the heartbeat of our monthly giving. We propose three tiers to match every level of commitment.</p>
+
+  <div class="tiers-grid">
+    <div class="tier-card">
+      <div class="tier-icon">🐾</div>
+      <div class="tier-name">Shelter Pal</div>
+      <div class="tier-price">$15 <span>/ month</span></div>
+      <p class="tier-tagline">"I'm in. I care."</p>
+      <ul class="tier-perks">
+        <li>Monthly Compassion in Action email with real pet stories</li>
+        <li>Your name on the Richmond SPCA digital donor wall</li>
+        <li>Annual thank-you letter and small token of appreciation every January</li>
+        <li>Tax-deductible receipt for every gift</li>
+      </ul>
+    </div>
+
+    <div class="tier-card featured">
+      <span class="featured-badge">Most Popular</span>
+      <div class="tier-icon">🏥</div>
+      <div class="tier-name">Hospital Pal</div>
+      <div class="tier-price">$50 <span>/ month</span></div>
+      <p class="tier-tagline">"I want to see the difference I make."</p>
+      <ul class="tier-perks">
+        <li>Everything in Shelter Pal, plus:</li>
+        <li>Quarterly behind-the-scenes update with a specific pet story tied to your support level</li>
+        <li>A Polaroid-style photo of a pet you helped rescue, mailed quarterly</li>
+        <li>Early access to our annual impact report</li>
+        <li>Recognition as a "Hospital Pal" in our newsletter</li>
+      </ul>
+    </div>
+
+    <div class="tier-card">
+      <div class="tier-icon">🌟</div>
+      <div class="tier-name">Champion Pal</div>
+      <div class="tier-price">$100 <span>/ month</span></div>
+      <p class="tier-tagline">"I'm a core part of this."</p>
+      <ul class="tier-perks">
+        <li>Everything in Hospital Pal, plus:</li>
+        <li>Personal birthday acknowledgment from our team each year</li>
+        <li>Handwritten annual thank-you note from a Richmond SPCA staff member</li>
+        <li>Exclusive invitation to a Champion Pal behind-the-scenes facility tour annually</li>
+        <li>Named on our Celebration Wall (gifts of $1,200+ annually)</li>
+      </ul>
+    </div>
+  </div>
+
+  <a href="https://richmondspca.org/how-you-can-help/donate/give-monthly/" class="btn-primary" style="color:var(--spca-navy);">Choose Your Tier</a>
+</section>
+
+<!-- DONATION FORM -->
+<section class="donate-section" id="donate">
+  <h2>Your monthly gift changes a life today.</h2>
+  <p class="sub">Tax-deductible. Cancel anytime. Set it once and let your love for animals do the work year-round.</p>
+
+  <div class="donate-amounts">
+    <button class="amount-btn">$15/mo</button>
+    <button class="amount-btn active">$50/mo</button>
+    <button class="amount-btn">$100/mo</button>
+    <button class="amount-btn">Other</button>
+  </div>
+
+  <div class="form-placeholder">
+    <p>[Donation Form Embed — Suggested monthly defaults: $15 / $50 / $100 / Other]</p>
+    <a href="https://richmondspca.org/how-you-can-help/donate/give-monthly/" class="donate-main-btn">Become a Pet Pal Now</a>
+    <p class="tax-note">Your gift is tax-deductible. Richmond SPCA is an independent 501(c)(3) nonprofit. EIN: 54-0506328.</p>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BAND -->
+<section style="background:var(--spca-sage); padding:48px clamp(24px,6vw,80px); text-align:center;">
+  <p style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.7);font-weight:600;margin-bottom:12px;">Trusted and Recognized</p>
+  <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:700;color:#fff;max-width:680px;margin:0 auto 20px;line-height:1.35;">4-star Charity Navigator rating. Best Friends Animal Society partner. 24 years of no-kill excellence in Central Virginia.</h3>
+  <p style="font-size:0.9rem;color:rgba(255,255,255,0.72);max-width:480px;margin:0 auto;">We publish our Form 990 and annual impact reports publicly so you always know exactly how your dollars are working.</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2>Questions about monthly giving?</h2>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How is my monthly donation used? <span class="toggle">+</span></button>
+      <div class="faq-a">Your monthly gift goes directly to our lifesaving programs: rescuing and sheltering animals, providing medical treatment through our Susan M. Markel Veterinary Hospital, funding free spay and neuter services at Smoky's Clinic, operating our pet behavior helpline, and maintaining our food pantry and other pet-retention services. You can see exactly how funds are allocated in our publicly available annual impact report.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Can I cancel my monthly gift anytime? <span class="toggle">+</span></button>
+      <div class="faq-a">Yes, absolutely. You can cancel or adjust your recurring gift at any time by contacting our advancement office at 804-521-1308 or by emailing give@richmondspca.org. There are no penalties and no hassle. We want giving to feel easy, not stressful.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is my donation tax-deductible? <span class="toggle">+</span></button>
+      <div class="faq-a">Yes. Richmond SPCA is a registered 501(c)(3) nonprofit (EIN: 54-0506328), and your gifts are tax-deductible to the fullest extent allowed by law. You will receive an annual giving summary for your tax records.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is Richmond SPCA affiliated with the ASPCA or national SPCA organizations? <span class="toggle">+</span></button>
+      <div class="faq-a">No. Richmond SPCA is a fully independent nonprofit. We are not a chapter or affiliate of the ASPCA or any other organization with "SPCA" in its name. Every dollar donated to Richmond SPCA stays here and serves animals and people in Central Virginia and across our state.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What does "no-kill" actually mean? <span class="toggle">+</span></button>
+      <div class="faq-a">No-kill means we never take the life of any healthy or treatable animal. We have maintained this commitment since 2002. If a pet in our care requires medical treatment, we provide it. We only euthanize an animal if our veterinarian determines it is too severely ill or injured to ever recover to a life of quality, or if a pet poses a material risk to the safety of others. This is a promise we take seriously every single day.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How will I know my gift is making a difference? <span class="toggle">+</span></button>
+      <div class="faq-a">Monthly Pet Pals donors receive our Compassion in Action email updates with real stories from our shelter. At higher giving tiers, you receive quarterly pet photos, behind-the-scenes updates, and early access to our annual impact report. We make it our mission to show you the specific lives your dollars touched.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Where do the animals at Richmond SPCA come from? <span class="toggle">+</span></button>
+      <div class="faq-a">The majority of pets in our care are transferred from government shelters across Virginia where their lives are at risk. We partner with more than 50 shelters statewide, focusing especially on pets who are sick or injured and at greatest risk of euthanasia elsewhere. About 30% of our animals are surrendered directly by families.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Can I volunteer in addition to donating? <span class="toggle">+</span></button>
+      <div class="faq-a">Absolutely! Richmond SPCA relies on approximately 400 active volunteers who help with everything from walking dogs to fostering animals to humane education. Visit richmondspca.org to learn about volunteer opportunities. Many of our most passionate advocates do both.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Are there special programs for seniors or military families? <span class="toggle">+</span></button>
+      <div class="faq-a">Yes! Our Seniors for Seniors program matches pets age 5 or older with adopters age 60 or older. We also partner with Pets for Patriots to offer reduced adoption fees and support for military members and veterans. These programs are funded in part by your monthly gifts.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What if I can't afford $15 per month? <span class="toggle">+</span></button>
+      <div class="faq-a">Even a smaller recurring gift makes a meaningful difference when it's consistent. If monthly giving isn't right for you right now, a one-time gift, an item donation from our Amazon or Chewy wish lists, or volunteering your time are all genuinely valuable ways to help. Visit richmondspca.org/get-involved to explore all your options.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EMAIL OPT-IN -->
+<section class="optin-section">
+  <h2>Stay close to the animals you love.</h2>
+  <p>Get real stories, pet updates, and behind-the-scenes moments from Richmond SPCA delivered to your inbox. No fluff, just impact. Unsubscribe anytime.</p>
+  <div class="optin-form">
+    <input type="email" placeholder="Your email address">
+    <button type="button">Stay Connected</button>
+  </div>
+  <p class="unsub-note">Unsubscribe anytime. We respect your inbox the way we respect our animals: with care.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-wrap" style="margin-bottom:14px;">
+        <div class="logo-icon">🐾</div>
+        <div class="logo-text" style="color:#fff;">
+          Richmond SPCA
+          <span>Central Virginia's No-Kill Leader Since 1891</span>
+        </div>
+      </div>
+      <p>2519 Hermitage Road, Richmond, VA 23220<br>
+      Phone: 804-521-1308<br>
+      give@richmondspca.org<br><br>
+      Richmond SPCA is an independent 501(c)(3) nonprofit. EIN: 54-0506328.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="https://richmondspca.org/how-you-can-help/donate/give-monthly/">Give Monthly</a>
+      <a href="https://richmondspca.org/get-involved/volunteer/">Volunteer</a>
+      <a href="https://richmondspca.org/what-we-do/adopt/">Adopt a Pet</a>
+      <a href="https://richmondspca.org/what-we-do/programs-services/hospital/">Veterinary Hospital</a>
+      <a href="https://richmondspca.org/who-we-are/about-us/">About Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Our Programs</h4>
+      <a href="#">Susan M. Markel Vet Hospital</a>
+      <a href="#">Smoky's Spay &amp; Neuter Clinic</a>
+      <a href="#">Pet Behavior Helpline</a>
+      <a href="#">Pet Food Pantry</a>
+      <a href="#">Seniors for Seniors</a>
+      <a href="#">Humane Education</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Richmond SPCA. All rights reserved.</span>
+    <span>
+      <a href="https://richmondspca.org">richmondspca.org</a> &nbsp;|&nbsp;
+      <a href="https://richmondspca.org/who-we-are/about-us/annual-report-and-financials/">Annual Report</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.stat-box, .step-card').forEach(el => observer.observe(el));
+
+  // Amount button toggle
+  document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
